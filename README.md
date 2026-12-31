@@ -35,6 +35,8 @@ sed "s|@DIR@|$PWD|g" freerdp3-manager.desktop > ~/.local/share/applications/free
 Dependencies from the repositories: `pyside6`, `python-keyring`, `freerdp` (3.x).
 UDP transport and VA-API decoding need FreeRDP 3.34+ built with `WITH_RDPEUDP=ON` and
 `WITH_FFMPEG_HWACCEL=ON`; the manager shows the flags of the selected client on the Advanced tab.
+Arch's own `freerdp` package has no UDP: a PKGBUILD and a built package with UDP, VA-API and HEVC
+are in [packaging/freerdp](packaging/freerdp/README.md).
 
 ## Arch / CachyOS package
 
