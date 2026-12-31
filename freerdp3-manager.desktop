@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=FreeRDP3 Manager
+Comment=Profiles and launcher for sdl-freerdp3 / xfreerdp3
+Comment[ru]=Профили и запуск sdl-freerdp3 / xfreerdp3
+Exec=@DIR@/freerdp3-manager
+Icon=@DIR@/freerdp3_manager/icons/freerdp3-manager-256.png
+Terminal=false
+Categories=Network;RemoteAccess;Qt;
+StartupWMClass=freerdp3-manager

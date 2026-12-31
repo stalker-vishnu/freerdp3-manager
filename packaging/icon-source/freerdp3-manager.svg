@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4f5863"/>
+      <stop offset="1" stop-color="#2a2e32"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#45b8f0"/>
+      <stop offset="1" stop-color="#1b6fae"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9a33"/>
+      <stop offset="1" stop-color="#e06000"/>
+    </linearGradient>
+  </defs>
+  <!-- stand -->
+  <path d="M21 46h14l2.5 8h-19z" fill="#6a737d"/>
+  <rect x="14" y="53" width="28" height="4" rx="2" fill="#2a2e32"/>
+  <!-- monitor -->
+  <rect x="1" y="9" width="54" height="38" rx="4" fill="url(#body)"/>
+  <rect x="4.5" y="12.5" width="47" height="31" rx="1.5" fill="url(#screen)"/>
+  <!-- remote desktop window -->
+  <rect x="10" y="18" width="30" height="20" rx="1.5" fill="#fcfcfc"/>
+  <path d="M11.5 18h27a1.5 1.5 0 0 1 1.5 1.5V23H10v-3.5a1.5 1.5 0 0 1 1.5-1.5z" fill="#232629"/>
+  <circle cx="36.5" cy="20.5" r="1.1" fill="#da4453"/>
+  <rect x="13" y="27" width="15" height="2.4" rx="1.2" fill="#bdc3c7"/>
+  <rect x="13" y="32" width="21" height="2.4" rx="1.2" fill="#bdc3c7"/>
+  <!-- connection badge -->
+  <circle cx="49" cy="47" r="13" fill="#fcfcfc"/>
+  <circle cx="49" cy="47" r="11" fill="url(#badge)"/>
+  <g fill="#fcfcfc">
+    <path d="M42 43.6h10v-3.6l6 5.1h-16z"/>
+    <path d="M56 50.4h-10v3.6l-6-5.1h16z"/>
+  </g>
+</svg>

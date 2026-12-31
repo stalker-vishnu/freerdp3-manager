@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <!-- monitor -->
+  <rect x="0" y="1" width="14" height="10" rx="1" fill="#31363b"/>
+  <rect x="1" y="2" width="12" height="8" fill="#2c94d8"/>
+  <rect x="3" y="4" width="6" height="4" fill="#fcfcfc"/>
+  <rect x="3" y="4" width="6" height="1" fill="#232629"/>
+  <rect x="5" y="11" width="4" height="2" fill="#6a737d"/>
+  <rect x="3" y="13" width="7" height="1" fill="#31363b"/>
+  <!-- connection badge -->
+  <circle cx="12" cy="12" r="4" fill="#fcfcfc" shape-rendering="geometricPrecision"/>
+  <circle cx="12" cy="12" r="3.2" fill="#f07000" shape-rendering="geometricPrecision"/>
+  <path d="M10 10.5h3.5V9.5l1.2 1.5-1.2 1.5v-1H10z M14 13.5h-3.5v1l-1.2-1.5 1.2-1.5v1H14z" fill="#fcfcfc" shape-rendering="geometricPrecision"/>
+</svg>

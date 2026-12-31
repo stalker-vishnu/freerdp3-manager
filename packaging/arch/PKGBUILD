@@ -1,0 +1,59 @@
+# Local package of FreeRDP3 Manager. Build with ./build.sh (it creates the source tarball).
+pkgname=freerdp3-manager
+pkgver=0.2.16
+pkgrel=2
+pkgdesc="Launcher/configurator for sdl-freerdp3 and xfreerdp3: profiles, live statistics overlay"
+arch=('any')
+url="https://github.com/stalker-vishnu/freerdp3-manager"
+license=('MIT')
+depends=(
+  'python'          # >= 3.11 (tomllib)
+  'pyside6'
+  'python-keyring'  # passwords in KWallet via Secret Service
+  'freerdp'         # sdl-freerdp3 / xfreerdp3 (3.x)
+  'iproute2'        # ss: RTT / throughput in the statistics window
+  'coreutils'       # stdbuf: line-buffered client log
+  'hicolor-icon-theme'
+)
+optdepends=('xorg-xwayland: statistics window stays on top of the RDP window (Wayland)')
+source=("$pkgname-$pkgver.tar.gz")
+sha256sums=('169d010ec7da0036ec0078afd5b2e8027482b3fc46ec6f5b0f8cd8f5cf8572b5')
+
+package() {
+  cd "$srcdir/$pkgname-$pkgver"
+
+  local share="$pkgdir/usr/share/$pkgname"
+  install -d "$share"
+  cp -r freerdp3_manager "$share/"
+  find "$share" -name '__pycache__' -prune -exec rm -rf {} +
+  python -m compileall -q -d "/usr/share/$pkgname" "$share/freerdp3_manager"
+
+  # launcher: code lives outside site-packages, so Python upgrades need no rebuild
+  install -Dm755 /dev/stdin "$pkgdir/usr/bin/$pkgname" <<EOF
+#!/bin/sh
+PYTHONPATH="/usr/share/$pkgname\${PYTHONPATH:+:\$PYTHONPATH}" exec python3 -m freerdp3_manager "\$@"
+EOF
+
+  install -Dm644 /dev/stdin "$pkgdir/usr/share/applications/$pkgname.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Name=FreeRDP3 Manager
+Comment=Profiles and launcher for sdl-freerdp3 / xfreerdp3
+Comment[ru]=Профили и запуск sdl-freerdp3 / xfreerdp3
+Exec=$pkgname
+Icon=$pkgname
+Terminal=false
+Categories=Network;RemoteAccess;Qt;
+StartupWMClass=$pkgname
+EOF
+
+  local png size
+  for png in freerdp3_manager/icons/$pkgname-*.png; do
+    size=${png##*-}; size=${size%.png}
+    install -Dm644 "$png" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$pkgname.png"
+  done
+  install -Dm644 freerdp3_manager/icons/$pkgname.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/$pkgname.svg"
+
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
