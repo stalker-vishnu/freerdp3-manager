@@ -1,7 +1,7 @@
 # Local package of FreeRDP3 Manager. Build with ./build.sh (it creates the source tarball).
 pkgname=freerdp3-manager
-pkgver=0.2.16
-pkgrel=2
+pkgver=0.2.17
+pkgrel=1
 pkgdesc="Launcher/configurator for sdl-freerdp3 and xfreerdp3: profiles, live statistics overlay"
 arch=('any')
 url="https://github.com/stalker-vishnu/freerdp3-manager"
@@ -17,7 +17,7 @@ depends=(
 )
 optdepends=('xorg-xwayland: statistics window stays on top of the RDP window (Wayland)')
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('169d010ec7da0036ec0078afd5b2e8027482b3fc46ec6f5b0f8cd8f5cf8572b5')
+sha256sums=('99529d97917cf91f72e8d43678678c0f55265c043ec5c909d6adbe81c3152f9f')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"
@@ -52,7 +52,6 @@ EOF
     size=${png##*-}; size=${size%.png}
     install -Dm644 "$png" "$pkgdir/usr/share/icons/hicolor/${size}x${size}/apps/$pkgname.png"
   done
-  install -Dm644 freerdp3_manager/icons/$pkgname.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/$pkgname.svg"
 
   install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
   install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
