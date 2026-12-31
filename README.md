@@ -2,6 +2,28 @@
 
 Launcher and configurator for `sdl-freerdp3` / `xfreerdp3` (Arch / CachyOS, KDE Plasma 6, PySide6).
 
+## Screenshots
+
+Connection profiles, with the settings split into tiles. The command line below is built
+live; the password goes to the client through stdin and never appears in it.
+
+![Connection tab](docs/screenshots/connection.png)
+
+Picture, network and reconnect settings:
+
+![Graphics and network tab](docs/screenshots/graphics.png)
+
+Every option of the selected client, read from its `/help`. Double-click an option to add it
+to the extra arguments.
+
+![All options tab](docs/screenshots/options.png)
+
+Compact view, for users who only pick a profile and connect:
+
+![Compact view](docs/screenshots/compact.png)
+
+The screenshots use fictional servers and accounts.
+
 ## Running
 
 ```sh
