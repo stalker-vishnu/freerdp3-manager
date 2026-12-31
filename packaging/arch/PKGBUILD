@@ -1,6 +1,6 @@
 # Local package of FreeRDP3 Manager. Build with ./build.sh (it creates the source tarball).
 pkgname=freerdp3-manager
-pkgver=0.2.17
+pkgver=0.2.18
 pkgrel=1
 pkgdesc="Launcher/configurator for sdl-freerdp3 and xfreerdp3: profiles, live statistics overlay"
 arch=('any')
@@ -17,7 +17,7 @@ depends=(
 )
 optdepends=('xorg-xwayland: statistics window stays on top of the RDP window (Wayland)')
 source=("$pkgname-$pkgver.tar.gz")
-sha256sums=('99529d97917cf91f72e8d43678678c0f55265c043ec5c909d6adbe81c3152f9f')
+sha256sums=('81f8032fefd26dfa8b114effe5adae564770df95013b79fc6f6e6e0ce2cd0d47')
 
 package() {
   cd "$srcdir/$pkgname-$pkgver"

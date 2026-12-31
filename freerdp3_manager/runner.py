@@ -72,7 +72,7 @@ GFX_CMD = re.compile(r"logSurfaceCommand\]: Got GFX RDPGFX_CODECID_(\w+)")
 GFX_NAMES = {
     "CLEARCODEC": "ClearCodec", "CAPROGRESSIVE": "Progressive", "UNCOMPRESSED": "Uncompressed",
     "PLANAR": "Planar", "AVC420": "AVC420", "AVC444": "AVC444", "AVC444v2": "AVC444v2",
-    "ALPHA": "Alpha", "CAVIDEO": "RemoteFX",
+    "ALPHA": "Alpha", "CAVIDEO": "RemoteFX", "HEVC420": "HEVC420", "HEVC444": "HEVC444",
 }
 # Routine rdpgfx bookkeeping, emitted in bursts (hundreds on a resolution change):
 # counted into the same summary instead of being logged line by line.
@@ -248,7 +248,7 @@ class Session(QObject):
             codec = GFX_NAMES.get(m.group(1), m.group(1))
             self.gfx_total[codec] += 1
             self._gfx_window[codec] += 1
-            if not self.decode_state and codec.startswith("AVC"):
+            if not self.decode_state and codec.startswith(("AVC", "HEVC")):
                 # the decoder logs "Using vaapi…" only when it goes to the GPU
                 self.decode_state, self.decode_hw = "CPU", False
                 self.diagnostics_changed.emit()

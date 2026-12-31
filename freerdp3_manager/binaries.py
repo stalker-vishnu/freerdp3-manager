@@ -62,7 +62,8 @@ class BinaryInfo:
         udp = self.build_flag("WITH_RDPEUDP")
         h264 = self.build_flag("WITH_GFX_H264")
         hw = self.build_flag("WITH_FFMPEG_HWACCEL")
-        return f"FreeRDP {self.version} · RDPEUDP={udp} · H264={h264} · HWACCEL={hw}"
+        hevc = self.build_flag("WITH_GFX_AZURE")
+        return f"FreeRDP {self.version} · RDPEUDP={udp} · H264={h264} · HEVC={hevc} · HWACCEL={hw}"
 
 
 def _run(path: str, arg: str) -> str:

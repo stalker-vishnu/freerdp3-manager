@@ -32,9 +32,11 @@ CPU_TAU = 1.0    # s, smoothing of the client's CPU load
 CPU_PEAK = 60    # s, window for the CPU peak value
 
 CODEC_SHORT = {"ClearCodec": "Clear", "Progressive": "Prog", "Uncompressed": "Raw",
-               "AVC444": "444", "AVC444v2": "444v2", "AVC420": "420", "Planar": "Planar"}
+               "AVC444": "444", "AVC444v2": "444v2", "AVC420": "420", "Planar": "Planar",
+               "HEVC420": "H265", "HEVC444": "H265 444"}
 CODEC_COLOR = {"ClearCodec": "#5b9bd5", "Progressive": "#a77bd8", "Uncompressed": "#e05561",
-               "AVC444": "#5fbf6f", "AVC444v2": "#5fbf6f", "AVC420": "#4fb3a9", "Planar": "#d7a542"}
+               "AVC444": "#5fbf6f", "AVC444v2": "#5fbf6f", "AVC420": "#4fb3a9", "Planar": "#d7a542",
+               "HEVC420": "#e3884a", "HEVC444": "#e3884a"}
 
 
 def shares(counts: dict) -> list[tuple[str, float]]:

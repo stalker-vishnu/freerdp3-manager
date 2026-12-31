@@ -652,6 +652,16 @@ class ProfileEditor(QTabWidget):
             self.hw_decode.setText("Hardware H.264 decoding: client built without WITH_FFMPEG_HWACCEL")
         else:
             self.hw_decode.setText("Hardware H.264 decoding (VA-API, /gdi:hw)")
+        # HEVC mode needs a client built with WITH_GFX_AZURE (experimental in FreeRDP 3.34+)
+        hevc_ok = info.build_flag("WITH_GFX_AZURE") == "ON"
+        item = self.preset.model().item(self.preset.findData("hevc"))
+        item.setEnabled(hevc_ok or self.preset.currentData() == "hevc")  # never hide the current choice
+        item.setToolTip(
+            "H.265 with 4:4:4 color, AVC444 for servers without HEVC (/gfx:AVC444,HEVC).\n"
+            "Windows sends HEVC only from servers with a GPU (Azure Virtual Desktop, Windows 365);\n"
+            "other servers stay on AVC444. Experimental in FreeRDP."
+            if hevc_ok else
+            "The selected client is built without WITH_GFX_AZURE: no HEVC support.")
         udp = info.build_flag("WITH_RDPEUDP")
         if info.error:
             self.udp_note.setText("")

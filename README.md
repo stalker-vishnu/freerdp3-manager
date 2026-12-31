@@ -81,6 +81,7 @@ Principles:
 | Mode | Arguments | Notes |
 |---|---|---|
 | Quality | `/gfx:AVC444` | The server needs the GPO “Prioritize H.264/AVC 444 graphics mode” |
+| HEVC | `/gfx:AVC444,HEVC` | H.265 with 4:4:4 color, AVC444 for servers without HEVC. Needs a client built with `WITH_GFX_AZURE=ON` (experimental in FreeRDP 3.34+); without it the manager sends `/gfx:AVC444`. Windows sends HEVC only from servers with a GPU (Azure Virtual Desktop, Windows 365) |
 | Balanced | *(no `/gfx`)* | The client offers H.264 + AVC444 + RFX, the server picks |
 | Text / server CPU | `/gfx:progressive` | When the server has no GPU and H.264 is expensive |
 

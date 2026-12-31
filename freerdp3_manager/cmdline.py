@@ -18,6 +18,9 @@ PASSWORD_MASK = "********"
 # omitting /gfx keeps H264 + AVC444 + RFX enabled and lets the server choose.
 GFX_PRESETS: dict[str, tuple[str, list[str] | None]] = {
     "quality": ("Quality: AVC444 (sharp text and color)", ["/gfx:AVC444"]),
+    # HEVC does not count as a "picked codec" in FreeRDP's /gfx parser: AVC444 is named so the
+    # fallback for servers without HEVC is AVC444, not the whole default set.
+    "hevc": ("HEVC: H.265 4:4:4, AVC444 fallback (GPU servers)", ["/gfx:AVC444,HEVC"]),
     "balanced": ("Balanced: server decides (no /gfx)", []),
     "text": ("Text / save server CPU: progressive RFX", ["/gfx:progressive"]),
     "custom": ("Custom /gfx:… string", None),
@@ -90,7 +93,7 @@ TITLE_FIELDS = {
     "transport": "TCP or TCP+UDP (per settings and build)",
     "version": "FreeRDP version",
 }
-_GFX_SHORT = {"quality": "AVC444", "balanced": "GFX auto", "text": "progressive"}
+_GFX_SHORT = {"quality": "AVC444", "hevc": "HEVC", "balanced": "GFX auto", "text": "progressive"}
 _AUTH_SHORT = {"": "NLA auto", "ntlm": "NTLM", "kerberos": "Kerberos"}
 
 
@@ -188,6 +191,10 @@ def build(profile: Profile, info: BinaryInfo | None, password: str | None) -> tu
             add("gfx", f"/gfx:{g.gfx_custom.strip()}")
         else:
             warnings.append("Empty /gfx: string, using the default behavior")
+    elif g.preset == "hevc" and info and info.build_flag("WITH_GFX_AZURE") != "ON":
+        # the client would reject the unknown /gfx:HEVC and not start at all
+        add("gfx", "/gfx:AVC444")
+        warnings.append("HEVC: the client is built without WITH_GFX_AZURE, using AVC444")
     elif preset:
         for arg in preset[1] or []:
             add("gfx", arg)
@@ -332,6 +339,8 @@ def import_command(text: str, profile: Profile) -> tuple[Profile, str | None, li
             low = val.lower().removesuffix(":on")
             if low == "avc444":
                 g.preset = "quality"
+            elif low.replace(" ", "") in ("avc444,hevc", "hevc,avc444"):
+                g.preset = "hevc"
             elif low == "progressive":
                 g.preset = "text"
             elif not val:
